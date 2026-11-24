@@ -132,7 +132,7 @@ Labeled inputs, keyboard-operable controls, native focus-trapped modal dialogs, 
 
 ## Release status and roadmap
 
-This is version **0.2.0**. The source repository is [danish-yaqoob/acadora](https://github.com/danish-yaqoob/acadora). See `VALIDATION.md` for executed checks and limitations. A hosted production website is not configured. Before a broad production launch, review dependency updates, audit accessibility in target browsers, and establish maintainer/security contact details.
+This is version **0.2.1**. The source repository is [danish-yaqoob/acadora](https://github.com/danish-yaqoob/acadora). See `VALIDATION.md` for executed checks and limitations. A hosted production website is not configured. Before a broad production launch, review dependency updates, audit accessibility in target browsers, and establish maintainer/security contact details.
 
 Roadmap: additional languages; sync as an explicitly optional adapter; exact pause-segment analytics; multi-tab timer ownership; drag-and-drop planning (sessions can already be rearranged by editing); richer course-note navigation; immutable completion history; browser and assistive-technology coverage.
 
@@ -148,11 +148,11 @@ Install and authenticate GitHub CLI, then run from this directory. Substitute yo
 gh auth login
 git init -b main
 git add .
-git commit -m "Release Acadora 0.2.0"
+git commit -m "Release Acadora 0.2.1"
 gh repo create YOUR_ACCOUNT/acadora --public --source=. --remote=origin --description "Acadora is a free, open-source academic productivity platform for students worldwide. Organize courses, manage assignments, plan study sessions, track focus time, and improve your academic productivity." --push
-git tag v0.2.0
-git push origin v0.2.0
-gh release create v0.2.0 --title "Acadora 0.2.0" --notes-file CHANGELOG.md
+git tag v0.2.1
+git push origin v0.2.1
+gh release create v0.2.1 --title "Acadora 0.2.1" --notes-file CHANGELOG.md
 ```
 
 To host, run `pnpm build` and serve `dist/` at an HTTPS origin's root, with SPA fallback to `index.html`. Vite preview is a local verification server, not a production server. For GitHub Pages under `/acadora/`, configure Vite's `base`, PWA paths, and icons for the subpath before deploying. This repository does not publish a site automatically.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-11-24
+
+- Fixed the GitHub Actions production build by declaring `workbox-window` directly, so the PWA registration module resolves with pnpm's isolated layout.
+- Made CI explicitly use isolated dependency resolution to catch missing direct dependencies instead of relying on hoisting.
+- Reproduced the original failure in a clean install before verifying the fix with the frozen lockfile.
+
 ## 0.2.0 — 2026-11-18
 
 - Added English/Simplified Chinese language selection in onboarding and Settings, with localized navigation, forms, actions, dates, accessible labels, and notifications.

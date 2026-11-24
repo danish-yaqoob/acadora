@@ -1,5 +1,13 @@
 # Validation — 2026-11-18
 
+## 0.2.1 build regression — 2026-11-24
+
+Reproduced the reported `workbox-window` resolution error using a fresh checkout and `pnpm install --frozen-lockfile --config.node-linker=isolated`. The previous local installation used a hoisted layout, which masked the missing direct dependency. Added `workbox-window` 7.4.1 to runtime dependencies and updated the lockfile; CI now explicitly selects isolated resolution.
+
+Verified the corrected frozen-lockfile isolated install on Windows: lint, type checking, all 16 unit/component tests, production build (43 precached entries and generated `dist/sw.js`), and all 3 Playwright browser workflows passed. Browser checks used installed Chrome and included offline reload and language persistence. Remote Linux CI is checked separately after pushing the fix.
+
+## 0.2.0 validation
+
 Local release candidate tested on Windows using Node.js and installed Google Chrome through Playwright's Chromium driver. The source repository is published on GitHub; no hosted production deployment has been created. Version 0.2.0 adds Simplified Chinese.
 
 ## Executed checks

@@ -14,7 +14,7 @@ test('Quick tour visits the real screens without changing saved data', async ({ 
     page.on('request', request => {
         if (request.url().endsWith('/media/acadora.mp4')) films.push(request.url());
     });
-    await page.goto('/');
+    await page.goto('./');
     await page.getByLabel('Preferred name').fill('Ada');
     await page.getByRole('button', { name: 'Create my first course' }).click();
     await page.getByLabel('Course name').fill('Art History');
@@ -38,12 +38,12 @@ test('Quick tour visits the real screens without changing saved data', async ({ 
     await expect(film.locator('track[default]')).toHaveAttribute('srclang', 'en');
     // Some Linux Chromium builds omit H.264. Always check that the production
     // server serves the media, then exercise playback where the codec exists.
-    const video = await page.request.get('/media/acadora.mp4', { headers: { Range: 'bytes=0-31' } });
+    const video = await page.request.get('./media/acadora.mp4', { headers: { Range: 'bytes=0-31' } });
     expect(video.ok()).toBe(true);
     expect(video.headers()['content-type']).toContain('video/mp4');
     expect((await video.body()).toString('ascii', 4, 8)).toBe('ftyp');
     for (const lang of ['en', 'zh-CN']) {
-        const track = await page.request.get('/media/acadora.' + lang + '.vtt');
+        const track = await page.request.get('./media/acadora.' + lang + '.vtt');
         expect(track.headers()['content-type']).toContain('text/vtt');
         expect(await track.text()).toMatch(/^WEBVTT\s+00:00:00\.000 --> /);
     }
@@ -72,7 +72,7 @@ test('Quick tour visits the real screens without changing saved data', async ({ 
 });
 
 test('Chinese tour follows manual navigation, works on phones and supports dismissal', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.getByRole('button', { name: 'Skip for now' }).click();
     const nav = page.getByRole('navigation');
     await nav.getByRole('button', { name: 'Settings' }).click();

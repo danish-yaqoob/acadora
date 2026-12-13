@@ -1,5 +1,5 @@
 name: CI
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -21,8 +21,36 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - name: Build and test the GitHub Pages site
+        env:
+          PAGES_BASE: /acadora/
+        run: |
+          pnpm exec vite build --base="$PAGES_BASE"
+          pnpm test:e2e
+      - uses: actions/upload-pages-artifact@v4
+        if: github.repository == 'danish-yaqoob/acadora' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: browser-test-results
           path: test-results/
+
+  deploy:
+    if: github.repository == 'danish-yaqoob/acadora' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Acadora to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

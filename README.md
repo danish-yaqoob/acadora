@@ -1,6 +1,7 @@
-![Acadora. Your academic life, organized.](docs/media/cover.png)
+[![Acadora. Your academic life, organized.](docs/media/cover.png)](https://danish-yaqoob.github.io/acadora/)
 
 <p align="center">
+  <a href="https://danish-yaqoob.github.io/acadora/"><strong>Open Acadora</strong></a> ·
   <a href="#run-locally"><strong>Run locally</strong></a> ·
   <a href="https://github.com/danish-yaqoob/acadora/raw/refs/heads/main/public/media/acadora.mp4"><strong>Download the 40-second film</strong></a> ·
   <a href="QUICKSTART.md">Setup guide</a> ·
@@ -27,11 +28,13 @@ Maya has two deadlines today. Her reef survey report comes first. She blocks out
   </a>
 </p>
 
-**Watch in the app** from **Dashboard → Quick tour → Watch film**. The full 1080p film has music and selectable [English](public/media/acadora.en.vtt) and [Simplified Chinese](public/media/acadora.zh-CN.vtt) captions. [Read the illustrated walkthrough](docs/walkthrough.md).
+[Open Acadora in your browser](https://danish-yaqoob.github.io/acadora/) and choose **Skip for now → Quick tour → Watch film** to see the introduction. The full 1080p film has music and selectable [English](public/media/acadora.en.vtt) and [Simplified Chinese](public/media/acadora.zh-CN.vtt) captions. [Read the illustrated walkthrough](docs/walkthrough.md).
 
 The example uses fictional records. Your workspace starts empty, and taking the tour leaves your records untouched.
 
 ## Run locally
+
+The [live app](https://danish-yaqoob.github.io/acadora/) works without installing software. If you prefer to run your own copy, follow the steps below. The live and local versions have separate workspaces. Use a [JSON backup](QUICKSTART.md#protect-your-work) to move your records.
 
 Install [Node.js](https://nodejs.org/) 22.12 or newer and [Git](https://git-scm.com/). Open PowerShell on Windows or Terminal on macOS or Linux.
 

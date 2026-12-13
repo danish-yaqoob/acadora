@@ -1,5 +1,9 @@
 # Run Acadora on your device
 
+**[Open Acadora in your browser](https://danish-yaqoob.github.io/acadora/)** on a phone or computer. You can start immediately without a download or an account. Choose a language and create a course, or choose **Skip for now → Quick tour** to explore.
+
+The following instructions are for running your own copy. The live site and a local server have separate browser storage. [Back up your work](#protect-your-work) before moving between them.
+
 You need [Node.js](https://nodejs.org/) 22.12 or later, which includes npm. Check the installation with `node --version` and `npm --version`. Use PowerShell on Windows or Terminal on macOS and Linux. The initial dependency download needs an internet connection. Acadora requires no account, database server or API key.
 
 ## 1. Get the project
@@ -53,7 +57,7 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173/) or the printed preview addr
 
 ### On a phone
 
-A computer’s `127.0.0.1` points back to that computer. For phone use, serve the built `dist/` directory at the root of an HTTPS site, open that address in the phone browser and follow the installation steps above. Serve `index.html` as the fallback for app navigation. A path such as `/acadora/` needs configuration for Vite, the manifest and the service worker. The Vite preview server is for local testing.
+Open [Acadora on GitHub Pages](https://danish-yaqoob.github.io/acadora/) in the phone browser and wait for the offline-ready message. Use **Install app** or **Add to Home Screen** where available. A computer’s `127.0.0.1` address is only accessible on that computer. To host your own copy, see the [deployment instructions](docs/development.md#deployment).
 
 ## Protect your work
 

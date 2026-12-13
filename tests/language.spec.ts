@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('Simplified Chinese persists, works offline, preserves content and enum values',async({page,context})=>{
- await page.goto('/');await page.getByRole('button',{name:'Skip for now'}).click();
+ await page.goto('./');await page.getByRole('button',{name:'Skip for now'}).click();
  await page.getByRole('button',{name:'Settings',exact:true}).click();
  await page.getByLabel('Language').selectOption('zh-CN');await page.getByRole('button',{name:'Save preferences'}).click();
  await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');

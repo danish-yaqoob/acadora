@@ -13,6 +13,19 @@ pnpm test:e2e
 
 Build before running browser tests. Playwright starts the production preview on `127.0.0.1:4173`. Stop any existing server on that port before testing. To use installed Google Chrome, set `PLAYWRIGHT_CHANNEL=chrome`. In PowerShell, use `$env:PLAYWRIGHT_CHANNEL = "chrome"`. Test screenshots go to Playwright’s output directory.
 
+## Deployment
+
+The [live app](https://danish-yaqoob.github.io/acadora/) runs on GitHub Pages. The [CI workflow](../.github/workflows/ci.yml) tests the root build, rebuilds with the `/acadora/` base, then runs the browser tests against that build. Only a successful run on the original repository’s `main` branch can publish the tested `dist/` folder. Pull requests and tags run validation only.
+
+To reproduce the Pages build after installing dependencies, run these commands and open [the local Pages preview](http://127.0.0.1:4173/acadora/).
+
+```sh
+pnpm exec vite build --base=/acadora/
+pnpm exec vite preview --base=/acadora/
+```
+
+For a different project path, use the same path for both commands and include its trailing slash. Set `PAGES_BASE` to that path for the browser tests. For a site served from the root, use `pnpm build`. The manifest, service worker, icons and film follow Vite’s base path. The deployment contains static files only. Browser records stay on the device.
+
 ## Code map
 
 | File | Responsibility |

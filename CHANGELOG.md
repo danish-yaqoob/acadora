@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-13
+
+- Added an optional nine-screen Quick tour in English and Simplified Chinese. Start on the dashboard and navigate using Next, Back or the sidebar. The tour leaves saved records unchanged.
+- Added a 40-second introduction with original music, real app screens, chapter navigation, a download link and captions in both languages. The film loads only when opened.
+- Redesigned the GitHub introduction with original illustrations, an animated preview, a student walkthrough, a Chinese README and setup instructions for local and offline use.
+- Added browser coverage for keyboard focus, narrow screens, media delivery, playback on supported browsers, chapter selection and backup integrity. Test screenshots now stay out of the documentation.
+
 ## 0.2.1 — 2026-11-24
 
 - Fixed the GitHub Actions production build by declaring `workbox-window` directly, so the PWA registration module resolves with pnpm's isolated layout.
@@ -18,4 +25,4 @@
 
 Initial local-first release candidate: responsive workspace, onboarding, courses, task management, study planner, academic calendar, timestamp focus timer, study analytics, Markdown notes, preferences, JSON backup/restore, CSV/Markdown exports, PWA offline caching, and release documentation.
 
-No backend, account, advertising, telemetry, paid API, or remote synchronization. See README for timing, date-distribution, multi-tab, localization, and accessibility limitations. Publication remains a separate user action.
+No backend, account, advertising, telemetry, paid API or remote synchronization. See the [developer notes](docs/development.md) for details about timing, date boundaries and multiple tabs.

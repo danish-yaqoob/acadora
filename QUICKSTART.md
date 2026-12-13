@@ -1,15 +1,78 @@
-# Open Acadora
+# Run Acadora on your device
 
-The complete source project is in this folder. Dependencies and a verified production build are already present in this workspace.
+You need [Node.js](https://nodejs.org/) 22.12 or later, which includes npm. Check the installation with `node --version` and `npm --version`. Use PowerShell on Windows or Terminal on macOS and Linux. The initial dependency download needs an internet connection. Acadora requires no account, database server or API key.
 
-From a terminal in this folder:
+## 1. Get the project
+
+[Download the ZIP](https://github.com/danish-yaqoob/acadora/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `package.json`. Or install [Git](https://git-scm.com/) and clone the repository.
 
 ```sh
+git clone https://github.com/danish-yaqoob/acadora.git
+cd acadora
+```
+
+## 2. Choose one package manager
+
+### npm
+
+```sh
+npm install
+npm run dev
+```
+
+On Windows, if PowerShell blocks `npm.ps1`, use `npm.cmd install` and `npm.cmd run dev`.
+
+### pnpm with the committed lockfile
+
+Use this option to match the dependency versions in GitHub Actions. Start from a clean checkout.
+
+```sh
+npm install --global pnpm@11.25.0
+pnpm install --frozen-lockfile --config.node-linker=isolated
 pnpm dev
 ```
 
-Then open the local URL printed by Vite. If pnpm is not installed, use `npm install` followed by `npm run dev` with Node.js 22.12+ installed.
+## 3. Open your workspace
 
-To test offline behavior, run `pnpm build` then `pnpm preview`, open the printed URL online, and wait for the “ready to use offline” message before disconnecting.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173/) or the local URL printed by Vite. Keep the terminal running. Press **Ctrl+C** to stop it. To return, open the same folder and rerun `npm run dev` or `pnpm dev`.
 
-For the complete installation, privacy explanation, limitations, and exact GitHub publication commands, read README.md. For checks actually executed, read VALIDATION.md. The source ZIP excludes generated dependencies and build output; install dependencies after extracting it.
+Choose a language during setup, create a course or select **Skip for now**. Select **Dashboard → Quick tour** to browse nine screens or **Watch film** to play the 40-second introduction. Your data stays as you left it when you close the tour. To change language later, use **Settings → Language → 简体中文 → Save preferences** or **设置 → 语言 / Language → English → 保存偏好设置**.
+
+## Install and work offline
+
+Run these commands in the project folder. With pnpm, use `pnpm build` and `pnpm preview`.
+
+```sh
+npm run build
+npm run preview
+```
+
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173/) or the printed preview address online. Wait for **Acadora is ready to use offline**. Use **Install app** or **Add to Home Screen** where supported. Offline caching is active in production builds only. The tour works from the cached app, but the optional movie loads on request and may need a connection to the host.
+
+**The preview and development ports have separate storage.** To carry records between them, use the backup steps below. Installed apps offer **Reload to update** when a new build is ready.
+
+### On a phone
+
+A computer’s `127.0.0.1` points back to that computer. For phone use, serve the built `dist/` directory at the root of an HTTPS site, open that address in the phone browser and follow the installation steps above. Serve `index.html` as the fallback for app navigation. A path such as `/acadora/` needs configuration for Vite, the manifest and the service worker. The Vite preview server is for local testing.
+
+## Protect your work
+
+- Acadora stores records in IndexedDB and the active timer in localStorage. Use the same browser profile, hostname, protocol and port to reopen them. Private browsing, storage eviction and clearing site data can remove records.
+- Download a complete backup in **Settings → Download complete JSON backup**. The app does not encrypt records or backups. Store the file privately. Anyone with access to your unlocked profile may see your data.
+- To move to another device or address, first back up any records already there. Then choose **Settings → Restore JSON backup** on the destination. Confirm only if you want to **replace all existing records**. Imports are limited to 20 MB. The app validates the backup before replacing data in a single transaction.
+- CSV exports for tasks and sessions and Markdown downloads for individual notes are useful for sharing. A full JSON backup is needed for restoring a workspace.
+- There is no cloud sync or telemetry. Fonts and the optional film are served with Acadora. Previewing a Markdown note that contains a remote image can contact the image host.
+
+## Update a checkout
+
+Make a backup first, stop the server and run these commands in the existing clone.
+
+```sh
+git pull --ff-only
+npm install
+npm run dev
+```
+
+For pnpm, replace the last two commands with `pnpm install --frozen-lockfile` and `pnpm dev`. For production, rebuild and serve the new `dist/` at the same address. ZIP users can extract a fresh copy and follow the setup steps using the same browser and address.
+
+[Back to Acadora](README.md) · [Developer notes](docs/development.md) · [简体中文](README.zh-CN.md)

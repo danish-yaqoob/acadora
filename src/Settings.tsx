@@ -2,7 +2,7 @@ import { tr, useLocale } from './i18n';
 import { useEffect, useState } from 'react';
 import { useTimer } from './timer';
 import { Download, Upload, ShieldCheck, Trash2 } from 'lucide-react';
-import { backup, restore, db, defaults, download, csv, dayKey, settingsSchema, type UserSettings } from './data';
+import { backup, restore, db, defaults, download, csv, dayKey, settingsSchema, validateBackup, type UserSettings } from './data';
 import { Field, SectionTitle } from './ui';
 export function Preferences({ settings, onChange }: {
     settings: UserSettings;
@@ -31,7 +31,6 @@ else
     if (file.size > 20000000)
         throw Error('Backup exceeds 20 MB');
     const input = JSON.parse(await file.text());
-    const { validateBackup } = await import('./data');
     validateBackup(input);
     if (confirm(tr('Replace all local data with this backup? Download a current backup first if needed.'))) {
         await restore(input);

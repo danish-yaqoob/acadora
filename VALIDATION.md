@@ -1,4 +1,15 @@
-# Validation — 2026-11-18
+# Validation
+
+## 0.3.0 — 2026-12-13
+
+The release was checked on Windows with Node.js 24, pnpm 11.25.0 and a fresh frozen-lockfile install using isolated dependency resolution. ESLint, TypeScript, all 16 unit and component tests, the production build and five Playwright workflows in Google Chrome passed.
+
+- Verified that the English tour visits all nine screens and leaves a saved course and workspace backup unchanged. Checked keyboard focus on exit, dismissal, manual navigation and the Simplified Chinese layout down to 320 CSS pixels.
+- Checked the actual 40-second 1080p film on desktop and at a 390-pixel phone viewport. Both languages selected the matching 11-cue WebVTT track. Seeking showed the right caption. Tested chapter selection on a browser with H.264 support.
+- Verified that the production service worker precaches 43 app assets and excludes film media. No media requests were made before choosing Watch film.
+- Rechecked academic workflows, JSON restoration, language persistence, mobile navigation and production offline reload. Browser coverage uses simulated phone viewports. It does not establish compatibility with every phone or browser.
+
+The [CI workflow](https://github.com/danish-yaqoob/acadora/actions/workflows/ci.yml) tests the lockfile on Linux with Node.js 22.
 
 ## 0.2.1 build regression — 2026-11-24
 
@@ -10,7 +21,7 @@ Verified the corrected frozen-lockfile isolated install on Windows: lint, type c
 
 Local release candidate tested on Windows using Node.js and installed Google Chrome through Playwright's Chromium driver. The source repository is published on GitHub; no hosted production deployment has been created. Version 0.2.0 adds Simplified Chinese.
 
-## Executed checks
+### Executed checks for 0.2.0
 
 | Check | Result |
 | --- | --- |
@@ -30,11 +41,12 @@ Unit coverage includes database persistence after closing/reopening, course edit
 
 The desktop browser workflow covers first-time onboarding, course creation/editing, task creation/completion/filtering, planner scheduling, calendar navigation and examination creation, note autosave across refresh and Markdown preview, timer start/pause/partial recording, dark theme persistence, JSON download and actual file restoration, dashboard, analytics navigation, offline reload, and browser runtime error collection. The mobile workflow covers onboarding skip, menu navigation, focus controls, and viewport fit.
 
-CI runs type checking, lint, unit tests, build, and Chromium browser tests on Linux. Remote CI for this update will run after the commit is pushed. Local browser checks used `PLAYWRIGHT_CHANNEL=chrome`; the default CI configuration uses Playwright's downloaded Chromium.
+Local browser checks used `PLAYWRIGHT_CHANNEL=chrome`. CI uses Playwright’s downloaded Chromium.
 
 ## Known limitations
 
-- This is a tested 0.1.0 release candidate, not a claim of exhaustive production certification. Firefox, Safari, actual mobile devices, screen readers, and a formal contrast/accessibility audit remain to be checked.
+- Firefox, Safari, physical mobile devices, screen readers and a formal contrast and accessibility audit remain to be checked.
+- The optional introduction requires an H.264/AAC-capable player and access to the media file. The guided tour works without the video.
 - Use one active timer tab. Timer writes are idempotent for a shared session ID, but cross-tab start/pause leadership is not implemented.
 - Session totals exclude pauses accurately. Attribution across date boundaries is proportional to wall-clock span and may distribute paused minutes approximately; pause segments are not separately stored.
 - Planner blocks move by editing their time fields; drag-and-drop is not implemented. Multi-day calendar items are listed on their starting date.

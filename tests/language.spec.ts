@@ -9,7 +9,7 @@ test('Simplified Chinese persists, works offline, preserves content and enum val
  await page.getByRole('navigation').getByRole('button',{name:'任务',exact:true}).click();await page.getByRole('button',{name:'新建任务',exact:true}).click();
  await page.getByLabel('标题',{exact:true}).fill('Dashboard');await page.getByLabel('优先级',{exact:true}).selectOption('High');await page.getByRole('button',{name:'保存任务',exact:true}).click();await expect(page.getByRole('button',{name:'完成 Dashboard'})).toBeVisible();
  await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
- await page.screenshot({path:'docs/dashboard-chinese.png',fullPage:true});await page.getByRole('navigation').getByRole('button',{name:'任务',exact:true}).click();await expect(page.getByRole('button',{name:'完成 Dashboard'})).toBeVisible();
+ await page.screenshot({path:test.info().outputPath("dashboard-chinese.png"),fullPage:true});await page.getByRole('navigation').getByRole('button',{name:'任务',exact:true}).click();await expect(page.getByRole('button',{name:'完成 Dashboard'})).toBeVisible();
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await page.reload();await context.setOffline(true);await page.reload();await expect(page.getByRole('button',{name:'设置',exact:true})).toBeVisible();await context.setOffline(false);
  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'展开或收起导航'}).click();await page.getByRole('button',{name:'设置',exact:true}).click();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.getByLabel('语言 / Language').selectOption('en');await page.getByRole('button',{name:'保存偏好设置'}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');
